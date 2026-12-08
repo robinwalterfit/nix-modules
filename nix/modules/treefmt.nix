@@ -598,12 +598,7 @@ in
                 # NOTE: re-enabling `useIgnoreFile` via `cfg.biome.extraConfig` will resurrect the
                 # nix-store resolution failure above.
                 settings = recursiveUpdate defaultBiomeConfig (recursiveUpdate { vcs.useIgnoreFile = false; } cfg.biome.extraConfig);
-                validate = {
-                  schema = pkgs.fetchurl {
-                    url = "https://biomejs.dev/schemas/2.3.10/schema.json";
-                    hash = "sha256-BxZjQ2rAndtYWOIARnlHPjllRzxIZRp+yjBXHjD83g8=";
-                  };
-                };
+                validate.enable = true;
               };
 
               # Experimental
